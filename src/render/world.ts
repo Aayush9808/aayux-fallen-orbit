@@ -6,6 +6,7 @@ import { Environment } from './env'
 import { Pipeline } from './pipeline'
 import { Orbit } from './orbit'
 import { Grass } from './grass'
+import {Gliders} from './gliders'
 import { Nature } from './nature'
 import { Props } from './props'
 import { Effects } from './effects'
@@ -32,6 +33,7 @@ export class WorldView{
   orbit!:Orbit
   grass!:Grass
   nature!:Nature
+  gliders!:Gliders
   props!:Props
   effects!:Effects
   skimmer!:Skimmer
@@ -55,6 +57,7 @@ export class WorldView{
     this.orbit=new Orbit(scene,mat)
     this.props=new Props(scene,world,env,mat)
     this.nature=new Nature(scene,ecology,env,mat)
+    this.gliders=new Gliders(scene,env,land)
     this.grass=new Grass(scene,env,land)
     progress(.62);await frame()
     this.pilot=new Pilot(mat);scene.add(this.pilot.root)
@@ -113,6 +116,7 @@ export class WorldView{
     const time=g.clock
     this.align(g,c)
     this.orbit.update(time)
+    this.gliders.update(time,c.pos,g.flags)
     this.nature.update(c.pos,pipe.detail)
     this.grass.update(c.pos,pipe.detail)
     this.props.update(c.pos,time,g.flags,pipe.detail)

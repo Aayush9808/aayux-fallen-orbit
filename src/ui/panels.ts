@@ -152,7 +152,7 @@ export function choice(){
 export function ending(g:Game){
   const lift=g.has('lift')
   return `<section class="epilogue"><div class="epilogue-inner">
-    <div class="eyebrow"><i></i>Expedition complete</div>
+    <div class="eyebrow"><i></i>AAYUX: Fallen Orbit &nbsp; / &nbsp; Expedition complete</div>
     <h1>${lift?'A second sunrise':'The quiet shore'}</h1>
     <p>${lift?'The cradle rises above the broken ring. One by one, twelve thousand cabin lights come on. Down below, Iona opens a channel and waits for the first glider to sing again.':'At dawn, the first lifeboats settle in the shallows. The sky goes still. A lone glider calls across the bay, and twelve thousand strangers hear their new home answer.'}</p>
     <div class="endstats"><span>${timeText(g.playtime)}<b>Duration</b></span><span>${g.stats.kills}<b>Machines</b></span><span>${(g.stats.distance/1000).toFixed(2)} km<b>Explored</b></span></div>

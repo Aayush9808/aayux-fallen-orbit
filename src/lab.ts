@@ -1,3 +1,4 @@
+import {Gliders} from './render/gliders'
 import {Nature} from './render/nature'
 import {Grass} from './render/grass'
 import {Ecology} from './world/ecology'
@@ -21,6 +22,7 @@ async function lab(){
   populate(world)
   const eco=new Ecology(world)
   const nature=new Nature(pipe.scene,eco,pipe.env,mat)
+  const gliders=new Gliders(pipe.scene,pipe.env,land)
   const grass=new Grass(pipe.scene,pipe.env,land)
   const props=new Props(pipe.scene,world,pipe.env,mat)
   const pilot=new Pilot(mat);pipe.scene.add(pilot.root)
@@ -35,6 +37,7 @@ async function lab(){
     props.update(pipe.camera.position,time,new Set(),1)
     pilot.update(pose,time,land)
     orbit.update(time)
+    gliders.update(time,pipe.camera.position)
     pipe.draw(time,land.at(x,z-4))
   }
   view()

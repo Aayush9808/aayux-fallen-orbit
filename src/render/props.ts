@@ -15,6 +15,9 @@ const rangeOf=(kind:PropKind)=>{
 
 export class Props {
   batches:Batch[]=[]
+  lamps:Prop[]=[]
+  lights=Array.from({length:8},()=>new T.Vector4())
+  hues=Array.from({length:8},()=>vec())
   rotors:T.Mesh[]=[]
   dishes:T.Mesh[]=[]
   pickups:{mesh:T.Mesh,p:Prop}[]=[]
@@ -24,6 +27,8 @@ export class Props {
   connections:{mesh:T.Mesh,p:Prop,q:Prop}[]=[]
   constructor(scene:T.Scene,world:Physics,env:Environment,mat:T.Material){
     this.env=env;this.world=world
+    this.lamps=world.props.filter(p=>['lamp','brazier','relay','tether','core','gate','conduit','terminal'].includes(p.kind))
+    env.set('uLocalLights',this.lights);env.set('uLightTint',this.hues);env.set('uLightCount',0)
     const groups=new Map<string,Prop[]>()
     for(const p of world.props){
       if(p.kind==='pine'||p.kind==='coral'||p.kind==='rock'||p.kind==='column')continue
@@ -72,7 +77,7 @@ export class Props {
         const b=near.pos.clone().add(vec(0,near.height*.837,0))
         const k=new Kit()
         for(let i=0;i<2;i++){
-          const m=a.clone().lerp(b,.51).add(vec(0,-min(1.74,.064*dist(a,b))-.26*i,i*.17))
+          const m=a.clone().lerp(b,.51).add(vec(0,-min(1.52,.039*dist(a,b))-.14*i,i*.17))
           k.cable([a,m,b],.028-i*.01,C.black,14)
         }
         const mesh=k.mesh(mat,false)
@@ -82,6 +87,20 @@ export class Props {
     }
   }
   update(cam:V3,time:number,done:ReadonlySet<string>,detail:number) {
+    const sources=this.lamps.filter(p=>!p.dead&&p.pos.distanceToSquared(cam)<sq(49))
+      .sort((a,b)=>a.pos.distanceToSquared(cam)-b.pos.distanceToSquared(cam)).slice(0,this.lights.length)
+    this.env.set('uLightCount',sources.length)
+    for(let i=0;i<sources.length;i++){
+      const p=sources[i],k=p.kind
+      const strength=k==='lamp'?22:k==='gate'?17:k==='brazier'?7+sin(time*8.4+i)+.89*sin(time*29.):k==='terminal'?1.74:k==='tether'?3.12:12
+      this.lights[i].set(p.pos.x,p.pos.y+p.height*(k==='brazier'?1.6:k==='lamp'?.91:k==='gate'?.55:.69),p.pos.z,strength)
+      const col=this.hues[i]
+      if(k==='brazier'||k==='core')col.set(1.,.19,.029)
+      else if(k==='lamp')col.set(1.,.659,.358)
+      else if(k==='conduit')col.set(.67,.16,1.)
+      else col.set(.028,.733,1.)
+      col.multiplyScalar(clamp((49-cam.distanceTo(p.pos))/15))
+    }
     for(const {mesh,range,x,z,items} of this.batches){
       if(items.length===1&&items[0].dead){mesh.visible=false;continue}
       const r=range*(range>500?1:detail)

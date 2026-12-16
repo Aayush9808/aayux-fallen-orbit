@@ -18,7 +18,7 @@ export class Ecology {
       const y=land.height(x,z),yaw=rng()*TAU
       this.scatter.push({x,z,y,yaw,variant,size,kind})
       if(solid){
-        const p=world.add(kind,x,z,yaw,size,undefined,variant,y)
+        const p=world.add(kind,x,z,yaw,size,'natural-'+this.scatter.length,variant,y)
         if(kind==='rock')p.top=p.pos.y+p.size*(variant===1?.61:.87)
       }
     }
@@ -39,7 +39,7 @@ export class Ecology {
       }else if(rng()<.49||slope<.53||y<3){
         let size=(.155+rng()**3*1.77)
         const cliff=slope<.54
-        if(cliff)size*=1.51+rng()*2.2
+        if(cliff)size*=1.21+rng()*1.71
         if(!cliff&&y>=0&&rng()<.09)size*=2.45
         if(y<-size*.64)continue
         if(size>.51&&!empty(x,z,size*.58))continue

@@ -156,8 +156,10 @@ export class Story{
   }
   act(id:string){
     const g=this.g
-    if(['iona','nila','lin','reed'].includes(id)&&!g.has('secure')&&id!=='iona'){
-      g.toast('Distress signal active','Check the beacon on Kestrel Rise','info');return
+    if(['iona','rescue','survey','salvage'].includes(id)&&g.has(id))return
+    if(id==='iona'&&!g.has('secure'))return
+    if(['nila','lin','reed'].includes(id)&&!g.has('iona')){
+      g.toast('Meet Iona first','Finish Afterfall to take assignments','info');return
     }
     switch(id){
       case 'iona':
@@ -302,7 +304,7 @@ export class Story{
   }
   tuned(id:string,values:number[]){
     const correct=solutions[Number(id.at(-1))]
-    if(!correct||!correct.every((v,i)=>v===values[i]))return false
+    if(!id.startsWith('wind-')||this.g.has(id)||!correct||!correct.every((v,i)=>v===values[i]))return false
     const g=this.g
     g.complete(id);gReward(g,15);g.tracked='wind'
     g.toast('Frequency locked','Collector '+(Number(id.at(-1))+1)+' online','story')
@@ -310,6 +312,7 @@ export class Story{
   }
   end(choice:'lift'|'silence'){
     const g=this.g
+    if(g.has('end')||!g.has('harrow'))return
     g.complete('end');g.complete(choice)
     g.sound('vault')
     g.events.push({type:'screen',screen:'ending',arg:choice})

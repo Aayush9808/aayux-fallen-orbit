@@ -33,25 +33,37 @@ export class Land {
         const cell=cells[min(23,ix>>6)+min(23,iz>>6)*24]
         if(!cell.islands.length){this.data[i]=-25;continue}
         const f=noise(x*.004,z*.004), g=noise(x*.013,z*.013), h=noise(x*.04,z*.04)
+        const sx=noise(z*.006,5-x*.006),sz=noise(z*.019,x*.019)
         const px=x+17*f+9*g+3.7*h
-        const pz=z+16*noise(z*.006,5-x*.006)+7*noise(z*.019,x*.019)+3*noise(z*.05,x*.05)
+        const pz=z+16*sx+7*sz+3*noise(z*.05,x*.05)
         let y=-25
         for(const [cx,cz,rx,rz,height] of cell.islands) {
           const d=sq((px-cx)/rx)+sq((pz-cz)/rz)
-          if(d<2.4)y=max(y,(1-sqrt(d))*(height+18)-4)
+          if(d<2.4){
+            const radial=1-sqrt(d)
+            // Stepped volcanic shelves give smaller islands a windward cliff.
+            const flank=rx<110&&rz<140?radial+.213*smooth(.04,.43,radial)-.377*smooth(.41,1.,radial):radial
+            y=max(y,flank*(height+18)-4)
+          }
         }
         if(y<=-24.9){this.data[i]=-25;continue}
         const m=noise(x*.096,z*.096), r=noise(x*.243,z*.243)
-        const variation=12*f+7*g+2.35*h+.94*m+.32*r
+        const variation=11*f+6.6*g+2.06*h+.71*m+.21*r
+        const ux=x+11*f+5.2*g+1.63*h,uz=z+12*sx+4.1*sz
         let peak=0
         for(const [cx,cz,rx,rz,height] of cell.peaks){
-          const d=sq((px-cx)/rx)+sq((pz-cz)/rz)
-          if(d<1)peak=max(peak,height*Math.pow(1-sqrt(d),1.25))
+          const d=sq((ux-cx)/rx)+sq((uz-cz)/rz)
+          if(d<1.24){
+            const mass=1.-sqrt(.012+d*.808)
+            peak=max(peak,height*Math.pow(max(0,mass),1.21))
+          }
         }
-        const crags = max(0,1.06-abs(noise(.025*px,.016*pz))*.76-.3*abs(h))+.25*m+.096*r
-        y+=variation*smooth(-24,8,y)+peak*(.7+.54*crags)
-        const ridges=smooth(5,42,peak)*smooth(0,33,y)
-        y+=ridges*(14*(crags-.74)+.85*Math.sin(y*.81))
+        // Ridge erosion is measured in metres, never as a fraction of summit
+        // height. This keeps high ridges from producing isolated needle peaks.
+        const crags=1.-abs(noise(.019*ux,.011*uz))*.93-.25*abs(h)
+        y+=variation*smooth(-24,8,y)+peak*(.84+.27*crags)
+        const ridges=smooth(2,36,peak)*smooth(0,27,y)
+        y+=ridges*(12*(crags-.59)+1.72*m+.62*r+.82*Math.sin(y*.59+.41*g))
         let path=0,best=32*32,grade=0
         for(const segment of cell.paths){
           const {ax,az,dx,dz,len2,ay,dy}=segment
@@ -68,7 +80,7 @@ export class Land {
           const d=d2(x,z,cx,cz)
           if(d>sq(radius+44))continue
           const a=sqrt(d)
-          const wide=radius>20?44:24
+          const wide=radius>20?44:radius===12?34:24
           const w=smooth(radius+wide,radius,a)
           y=mix(y,top+.05*m+.04*r+.18*h*clamp((a-6)/15),w)
           path=max(path,smooth(radius+2,radius*.54,a+g*2+h*1.5+m)*.83)
@@ -77,6 +89,20 @@ export class Land {
         this.path[i]=path*255
         this.cover[i]=clamp(.54+.26*g-.36*h-.13*m-.08*r+.18*f)*255
       }
+    }
+    // Talus relaxation on bare slopes. Preserve trails and graded pads.
+    const next=new Float32Array(this.data.length)
+    for(let pass=0;pass<3;pass++){
+      const h=this.data
+      next.set(h)
+      for(let i=STRIDE+1;i<h.length-STRIDE-1;i++){
+        if(h[i]<1||this.path[i]>42)continue
+        const mean=(h[i-1]+h[i+1]+h[i-STRIDE]+h[i+STRIDE])*.25
+        const difference=mean-h[i]
+        const talus=.58-.33*smooth(56,141,h[i])
+        if(abs(difference)>talus)next[i]+=Math.sign(difference)*(abs(difference)-talus)*.81
+      }
+      h.set(next)
     }
   }
 

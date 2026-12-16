@@ -66,7 +66,7 @@ varying vec3 vP,vN,vTint;
 varying vec2 vUv;
 void main(){
  vec4 tex=texture2D(tFrond,vUv);
- if(tex.a<.28)discard;
+ if(tex.a<.413)discard;
  if(uDepthPass>.5){gl_FragColor=vec4(1.);return;}
  vec3 n=normalize(vN);
  float shadowing=shadow(vP+n*.059,n);
@@ -85,18 +85,20 @@ function fronds(){
   const ctx=cv.getContext('2d')!,rng=random(712)
   function sprig(x:number,y:number,length:number,angle:number,order:number){
     const dx=sin(angle),dy=-cos(angle),bx=x+dx*length,by=y+dy*length
-    ctx.lineWidth=order===2?11:order===1?5:2.6
+    ctx.lineWidth=order===2?6:order===1?3.6:1.3+rng()*2.6
     const c=order===0?146+rng()*101:109
     ctx.strokeStyle='rgb('+c+','+c+','+c+')'
     ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(bx,by);ctx.stroke()
     if(order===0)return
-    const count=order===1?26:40
+    const count=order===1?22:29
     for(let j=0;j<count;j++){
       const s=j%2?1:-1,frac=.046+j/count*.94
-      sprig(x+dx*length*frac,y+dy*length*frac,(order===2?172:41)*(1.-frac*.71)*(.63+rng()*.57),angle+s*(.58+rng()*.64),order-1)
+      sprig(x+dx*length*frac,y+dy*length*frac,(order===2?195:31)*(1.-frac*.74)*(.62+rng()*.68),angle+s*(.58+rng()*.64),order-1)
     }
   }
-  for(let i=0;i<5;i++)sprig(256,512,431-abs(i-2)*55,.19*(i-2),2)
+  sprig(256,512,487,-.026,2)
+  sprig(257,465,348,.295,2)
+  sprig(255,427,253,-.412,2)
   const tex=new T.CanvasTexture(cv)
   tex.anisotropy=2
   return tex
@@ -137,12 +139,12 @@ function tree(coral:boolean,mat:T.Material,twig:T.Material){
       }
     }
   }else{
-    const tint=new T.Color(0x41614a)
+    const tint=new T.Color(0x51654d)
     for(let j=0;j<167;j++){
       const h=j/166,a=j*2.4
-      const len=(1.98+rng()*.71)*(1.-h*.83),p=vec(0,1.51+6.81*h,0)
-      const axis=vec(sin(a)*len,(rng()-.37)*.77+h*h*.81,cos(a)*len)
-      const cross=vec(cos(a)*len*.52,(rng()-.5)*len*.96,-sin(a)*len*.52)
+      const len=(1.7+rng()*1.41)*(1.-h*.82)*(.94+.13*sin(45*h)),p=vec(0,1.61+6.81*h,0)
+      const axis=vec(sin(a)*len,(rng()-.71)*1.12+h*h*1.19,cos(a)*len)
+      const cross=vec(cos(a)*len*.48,(rng()-.5)*len*.83,-sin(a)*len*.48)
       if(j%9===0)wood.beam(p,p.clone().addScaledVector(axis,.78),.057,bark,4,.025)
       branch(p,axis,cross,tint,(.55+.73*h+rng()*.58))
     }
@@ -184,7 +186,7 @@ export class Nature{
     env.set('tFrond',fronds());env.set('uDepthPass',0)
     const twig=env.mat(treeVert,treeFrag,{side:T.DoubleSide})
     const leafShadow=env.mat(treeVert,`uniform sampler2D tFrond;varying vec2 vUv;
-      void main(){ if(texture2D(tFrond,vUv).a<.28)discard;gl_FragColor=vec4(1.);}`,{side:T.DoubleSide,colorWrite:false})
+      void main(){ if(texture2D(tFrond,vUv).a<.413)discard;gl_FragColor=vec4(1.);}`,{side:T.DoubleSide,colorWrite:false})
     leafShadow.allowOverride=false
     const rockMat=env.mat(rockVert,rockFrag)
     const trees=[tree(false,mat,twig),tree(true,mat,twig)]
@@ -229,7 +231,8 @@ export class Nature{
         const cap=o.kind==='rock'?min(1,.126+o.size*.47):1
         const d=d2(p.x,p.z,o.x,o.z)
         if(d>sq(r*cap)||d<sq(near*cap*detail))continue
-        instance(mesh,n++,o.x,o.y,o.z,o.size,o.size,o.size,o.yaw)
+        const sink=o.kind==='rock'?o.size*.126*min(1,d/14400):0
+        instance(mesh,n++,o.x,o.y-sink,o.z,o.size,o.size,o.size,o.yaw)
       }
       mesh.visible=n>0;mesh.count=n
       if(n){mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere()}

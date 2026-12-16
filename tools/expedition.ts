@@ -4,6 +4,7 @@
  * grants or edits to the world. Dialogue and puzzle choices use the UI actions.
  */
 import assert from 'node:assert/strict'
+import {parseSave} from '../src/game/profile'
 import { Game } from '../src/game/game'
 import { Land } from '../src/world/land'
 import { Physics } from '../src/world/physics'
@@ -221,8 +222,15 @@ function expedition(){
  assert.ok(g.has('harrow'))
  use('crown')
  assert.ok(signals.some(e=>e.type==='screen'&&e.screen==='choice'))
+ const checkpoint=parseSave(JSON.stringify(g.save()))
+ assert.ok(checkpoint)
  g.story.end('lift')
  assert.ok(g.story.missions().filter(m=>!m.side).every(m=>m.done))
+ assert.ok(g.has('lift')&&!g.has('silence'))
+ const second=new Game(world,{...defaults},checkpoint)
+ second.story.end('silence')
+ assert.ok(second.has('silence')&&!second.has('lift'))
+ assert.ok(second.story.missions().filter(m=>!m.side).every(m=>m.done))
  tell('Complete')
  console.log({stats:g.stats,retries,minHP,damage,runMS:Date.now()-start})
 }

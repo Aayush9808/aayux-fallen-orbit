@@ -100,7 +100,7 @@ export class Sound {
     source.start(0,this.random()*2.81)
     return {source,filter,gain}
   }
-  sound(name:SoundId,pos?:V3,pitch=1,volume=1){
+  sound(name:SoundId,pos?:V3,pitch=1,volume=1,comms=false){
     const c=this.ctx
     if(!c||!this.initialized||this.settings.master===0||c.state==='suspended')return
     const now=c.currentTime
@@ -116,7 +116,7 @@ export class Sound {
     if(volume<=.009)return
     const [f0,f1,len,amp,type,scatter,cut]=BASE[name]
     const end=now+len
-    const output=c.createStereoPanner();output.pan.value=pan;output.connect(this.fx)
+    const output=c.createStereoPanner();output.pan.value=pan;output.connect(comms?this.voice:this.fx)
     const env=c.createGain(),a=c.createOscillator(),lp=c.createBiquadFilter()
     a.type=type;a.frequency.setValueAtTime(f0*pitch,now);a.frequency.exponentialRampToValueAtTime(f1*pitch,end)
     lp.frequency.value=type==='sawtooth'||type==='square'?min(cut,1506):cut
@@ -217,6 +217,6 @@ export class Sound {
   }
   cue(s:Signal){
     if(s.type==='sound')this.sound(s.name,s.pos,s.pitch,s.volume)
-    if(s.type==='radio'||s.type==='dialogue')this.sound('ready',undefined,1.17,.73)
+    if(s.type==='radio'||s.type==='dialogue')this.sound('ready',undefined,s.type==='dialogue'?1.04:1.17,.77,true)
   }
 }

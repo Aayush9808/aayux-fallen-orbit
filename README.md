@@ -8,7 +8,12 @@ Twelve thousand people are asleep aboard a failing ship. Its broken orbital ring
 
 ## Play
 
-[Download the latest release](https://github.com/Aayush9808/aayux-fallen-orbit/releases/latest). The portable game opens offline in a desktop browser with hardware-accelerated WebGL 2. Chrome on macOS is the primary test environment. Choose **New expedition**, follow the amber diamond downhill and press **E** at the beacon. Press **Space** to skip the introduction.
+[Download the latest release](https://github.com/Aayush9808/aayux-fallen-orbit/releases/latest).
+
+- **Mac app** — Extract the universal ZIP and open `AAYUX.app`. It includes native Apple Silicon and Intel executables, requires macOS 13 or newer, and uses the system WebKit renderer. The app has an ad hoc signature. [macOS may block downloaded apps without Apple notarization](https://support.apple.com/en-us/102445). The standalone HTML is a fallback.
+- **Offline HTML** — Download the HTML file and open it in Chrome on a desktop with hardware-accelerated WebGL 2. No installer or server is needed.
+
+Choose **New expedition**, follow the amber diamond downhill and press **E** at the beacon. Press **Space** to skip the introduction.
 
 ### Controls
 
@@ -32,7 +37,7 @@ Twelve thousand people are asleep aboard a failing ship. Its broken orbital ring
 
 Explore twelve named sites, restore three stations in any order, and take on the Harrow. Five story missions lead to a choice of endings. Five side assignments include a timed skimmer route and nine flight recordings. Keep exploring after the final decision.
 
-Progress saves locally during play and on pause. **Settings → Export save** creates a portable JSON file. Use **Import save** on a different browser, origin or computer. Starting a new expedition retains the preceding save. No account or network connection is needed to play.
+Progress saves locally during play and on pause. **Settings → Export save** creates a portable JSON file. Use **Import save** on a different browser, origin or computer. The Mac app uses `~/Library/Application Support/AAYUX/Fallen Orbit/`. Browser saves stay with the browser profile and origin. Use export and import when switching between the Mac app and a browser. Starting a new expedition retains the preceding save. No account or network connection is needed to play.
 
 ## Develop
 
@@ -51,6 +56,10 @@ npm start
 ```
 
 Open [the packaged game](http://127.0.0.1:38177/) or double-click `Play AAYUX.html`. The local server serves only the packaged game. It does not expose project files.
+
+### Package the Mac app
+
+On macOS with Xcode Command Line Tools and both Swift architecture targets installed, run `npm run release:mac`. This builds the game, compiles both Swift targets, signs the universal app locally, archives it, and tests a fresh extraction in a temporary save directory. The resulting app sits at the project root. The ZIP, standalone HTML and SHA-256 checksums are in `release/`. See [release verification](docs/verification.md).
 
 ### Verification
 

@@ -70,7 +70,7 @@ void main(){
       light+=step(.999985,texture2D(tDepth,ray).r)*(1.-f*.65);
     }
     vec2 e=shaft*vec2(px.y/px.x,1.);
-    color+=vec3(1.,.74,.48)*light*glare*.026*exp(-16.*da);
+    color+=vec3(1.,.66,.36)*light*glare*.016*exp(-17.*da);
     color+=vec3(.93,.66,.36)*glare*.023*exp(-abs(e.y)*200.)*exp(-abs(e.x)*3.);
   }
   if(travel>.01){
@@ -84,7 +84,9 @@ void main(){
   color*=tint*exposure;
   color*=1.-side*(.87+focus*.60);
   color=film(color);
-  color=mix(vec3(luma(color)),color,1.065);
+  float lum=luma(color);
+  color=mix(vec3(lum),color,1.054);
+  color+=vec3(.0007,.0042,.006)*(1.-smoothstep(.008,.32,lum));
   color=pow(max(vec3(.0),color),vec3(.454545));
   color=mix(vec3(.009,.025,.036),color,.988);
   color+=vec3(.72,.076,.032)*hit*smoothstep(.033,.43,side);

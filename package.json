@@ -11,7 +11,8 @@
     "playtest": "node tools/playtest.mjs",
     "start": "node tools/serve.mjs",
     "expedition": "node --import tsx tools/expedition.ts",
-    "portable": "node tools/portable.mjs"
+    "portable": "node tools/portable.mjs",
+    "release:mac": "npm run build && node tools/mac.mjs"
   },
   "dependencies": {
     "@fontsource-variable/space-grotesk": "^5.3.1",

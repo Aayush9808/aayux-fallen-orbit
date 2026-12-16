@@ -17,6 +17,13 @@ void main(){
   vec3 amber=vec3(1.24,.78,.43);
   color=mix(color,color*amber+vec3(.14,.062,.02),g*uDusk);
   color+=uDusk*cv*vec3(.3,.126,.048);
+  // A warm cloud rim sits above a cool cloud base at low solar angles.
+  float edge=pow(sun,18.);
+  vec3 cool=mix(vec3(.15,.37,.52),vec3(.69,.77,.82),cv);
+  vec3 fire=vec3(1.42,.693,.31)*(.92+pow(sun,46.)*.35);
+  vec3 morning=pow(max(color,vec3(.0)),vec3(.89))*mix(cool,fire,sat(.17*g+.91*edge));
+  morning=morning/(1.+morning*vec3(.24,.46,.77));
+  color=mix(color,morning,sat(uDusk*1.51));
   color*=mix(vec3(.014,.049,.084),vec3(1),uDay);
   // Moving layered aurora and a star field.
   float night=1.-uDay;
@@ -43,9 +50,10 @@ void main(){
   color+=vec3(.64,.58,.49)*(1.-smoothstep(.025,.027,saturn))*(1.-.8*cv)*.72;
   color=mix(color,pow(max(.001,cloud.b),1.35)*mix(vec3(.042,.082,.14),vec3(.32,.43,.53),uDay),uStorm*.95);
   color+=uFlash*vec3(.55,.87,1.34)*cloud.r;
-  float glow=pow(sun,38.)*.021+pow(sun,314.)*.22+pow(sun,2100.)*1.8;
-  color=mix(uHorizon*.82+airColor(d)*.18,color,smoothstep(-.022,.157,alt));
-  color+=uSunlight*glow;
+  float glow=pow(sun,38.)*.012+pow(sun,314.)*.111+pow(sun,2100.)*1.27;
+  vec3 horizon=mix(airColor(d)*1.16,uHorizon,.27+.57*g);
+  color=mix(horizon,color,smoothstep(-.016,.113,alt));
+  color+=uSunlight*glow*mix(vec3(1.),vec3(1.,.77,.51),uDusk);
   color+=uSunlight*(1.-smoothstep(.019,.0205,length(d-uSun)))*11.;
   gl_FragColor=vec4(color,1.);
 }

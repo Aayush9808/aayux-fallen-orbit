@@ -27,6 +27,19 @@ try{
   const data=await readFile(await file.path())
   const original=JSON.parse(data.toString())
   assert.ok(original.pos[2]<677)
+  // Prove that a previous project prefix is migrated on the same origin.
+  await p.addInitScript(prefix=>{
+    if(location.protocol!=='http:')return
+    const key='aayux.fallen-orbit.save.1'
+    localStorage.setItem(prefix+key.slice(5),localStorage.getItem(key))
+    localStorage.removeItem(key)
+    localStorage.removeItem('aayux.fallen-orbit.prefs.1')
+    localStorage.setItem(prefix+'.fallen-orbit.prefs.1',JSON.stringify({master:.35}))
+  },process.env.OLD_NAMESPACE||'early')
+  await p.reload()
+  await p.waitForSelector('[data-do=continue]')
+  assert.equal((await info()).pos[2],original.pos[2])
+  assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('aayux.fallen-orbit.prefs.1')).master),.35)
   await p.goto(pathToFileURL('Play AAYUX.html').href)
   assert.equal(await info(),null)
   await click('settings')

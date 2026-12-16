@@ -5,6 +5,9 @@ uniform float uShadow,uClock,uDay,uStorm,uDusk,uWet,uFlash,uAz,uMirrorPass,uScal
 uniform vec3 uSun,uAmbient,uSunlight,uHorizon,uFog,uHaze,uAvatar;
 uniform vec4 uImpact,uBolt,uScan;
 uniform vec3 uImpactColor;
+uniform int uLightCount;
+uniform vec4 uLocalLights[8];
+uniform vec3 uLightTint[8];
 const float PI=3.14159265;
 const float TAU=6.2831853;
 float sat(float x){ return clamp(x,0.,1.); }
@@ -25,7 +28,7 @@ vec2 skyUV(vec3 d){
 vec3 airColor(vec3 d){
   float c=sat(dot(d,uSun));
   float g=pow(c,8.);
-  return mix(uFog,uHorizon,g*.49)+uSunlight*(.04*g+.078*pow(c,64.))*(.7+uDusk*.7);
+  return mix(uFog,uHorizon,g*.38)+uSunlight*(.021*g+.051*pow(c,64.))*(.68+uDusk*.51);
 }
 vec3 haze(vec3 base,vec3 p){
   vec3 diff=p-cameraPosition;
@@ -33,7 +36,13 @@ vec3 haze(vec3 base,vec3 p){
   vec3 d=diff/dst;
   float mist=mix(.005,.8,uStorm);
   float heightFactor=exp2(-max(0.,p.y*.014+cameraPosition.y*.006));
-  float density=(.00042+.00052*heightFactor+mist*.0031);
+  float density=(.00047+.00058*heightFactor+mist*.0031);
+  if(dst>84.&&p.y<148.){
+    vec2 fogUV=(p.xz+cameraPosition.xz)*.004+vec2(uClock*.021,-uClock*.009);
+    float band=exp2(-max(0.,p.y-5.)*.058);
+    float vapour=smoothstep(.12,.74,noise2(fogUV)*.7+noise2(fogUV*2.73)*.3);
+    density+=band*smoothstep(84.,239.,dst)*(.0005+.00167*vapour)*(.53+uDusk*.61+uStorm);
+  }
   float depth=max(0.,dst-13.);
   float a=1.-exp2(-depth*density);
   vec3 air=airColor(d);
@@ -74,6 +83,14 @@ vec3 irradiance(vec3 p,vec3 n,float ao){
   float hemi=.51+.49*n.y;
   vec3 a=uAmbient*(vec3(.43,.344,.295)+hemi*vec3(.55,.66,.78));
   a+=source(uImpactColor,uImpact,n,p)+source(vec3(.2,.85,1.),uBolt,n,p);
+  if(uLightCount>0&&distance(cameraPosition,p)<56.){
+    vec3 pool=vec3(0.);
+    for(int i=0;i<8;i++){
+      if(i>=uLightCount)break;
+      pool+=source(uLightTint[i],uLocalLights[i],n,p);
+    }
+    a+=pool*(.83-.65*uDay+.346*uStorm);
+  }
   vec3 suit=uAvatar+vec3(0.,1.5,0.)-p;
   a+=vec3(.146,.21,.24)*max(0.,1.-uDay*.94)*5./(1.+dot(suit,suit));
   return a*ao;
