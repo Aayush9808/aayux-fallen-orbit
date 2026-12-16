@@ -12,7 +12,10 @@
     "start": "node tools/serve.mjs",
     "expedition": "node --import tsx tools/expedition.ts",
     "portable": "node tools/portable.mjs",
-    "release:mac": "npm run build && node tools/mac.mjs"
+    "release:mac": "npm run build && node tools/mac.mjs",
+    "dmg": "node tools/dmg.mjs",
+    "release:windows": "npm run build && npm --prefix native/windows run package",
+    "checksums": "node tools/checksums.mjs"
   },
   "dependencies": {
     "@fontsource-variable/space-grotesk": "^5.3.1",

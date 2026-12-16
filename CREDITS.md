@@ -23,4 +23,6 @@ The built-in ImageGen tool produced the title artwork. [Artwork record and promp
 - [simplex-noise](licenses/simplex-noise.txt) provides seeded spatial noise.
 - Fontsource supplies local copies of [Space Grotesk](licenses/space-grotesk.txt), [Barlow Condensed](licenses/barlow-condensed.txt) and [IBM Plex Mono](licenses/ibm-plex-mono.txt).
 
+- The Windows packages include Electron and Chromium. Their license files ship beside `AAYUX.exe`.
+
 Each third-party work retains its own license.

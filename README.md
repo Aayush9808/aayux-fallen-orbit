@@ -10,7 +10,8 @@ Twelve thousand people are asleep aboard a failing ship. Its broken orbital ring
 
 [Download the latest release](https://github.com/Aayush9808/aayux-fallen-orbit/releases/latest).
 
-- **Mac app** — Extract the universal ZIP and open `AAYUX.app`. It includes native Apple Silicon and Intel executables, requires macOS 13 or newer, and uses the system WebKit renderer. The app has an ad hoc signature. [macOS may block downloaded apps without Apple notarization](https://support.apple.com/en-us/102445). The standalone HTML is a fallback.
+- **Mac app** — Open [the universal DMG](https://github.com/Aayush9808/aayux-fallen-orbit/releases/download/v1.0.0/aayux-fallen-orbit-1.0.0-macOS-universal.dmg), drag AAYUX into Applications and eject the disk. You can also extract the universal ZIP and open `AAYUX.app`. It includes native Apple Silicon and Intel executables, requires macOS 13 or newer, and uses the system WebKit renderer. The app has an ad hoc signature. [macOS may block downloaded apps without Apple notarization](https://support.apple.com/en-us/102445). The standalone HTML is a fallback.
+- **Windows x64** — Run the [setup EXE](https://github.com/Aayush9808/aayux-fallen-orbit/releases/download/v1.0.0/aayux-fallen-orbit-1.0.0-windows-x64-setup.exe) or extract the entire [portable ZIP](https://github.com/Aayush9808/aayux-fallen-orbit/releases/download/v1.0.0/aayux-fallen-orbit-1.0.0-windows-x64-portable.zip) and open `AAYUX.exe`. Press **F11** to toggle fullscreen. These builds are unsigned. The game payload was tested in Electron on macOS. Windows installation and hardware testing are still pending.
 - **Offline HTML** — Download the HTML file and open it in Chrome on a desktop with hardware-accelerated WebGL 2. No installer or server is needed.
 
 Choose **New expedition**, follow the amber diamond downhill and press **E** at the beacon. Press **Space** to skip the introduction.
@@ -37,7 +38,7 @@ Choose **New expedition**, follow the amber diamond downhill and press **E** at 
 
 Explore twelve named sites, restore three stations in any order, and take on the Harrow. Five story missions lead to a choice of endings. Five side assignments include a timed skimmer route and nine flight recordings. Keep exploring after the final decision.
 
-Progress saves locally during play and on pause. **Settings → Export save** creates a portable JSON file. Use **Import save** on a different browser, origin or computer. The Mac app uses `~/Library/Application Support/AAYUX/Fallen Orbit/`. Browser saves stay with the browser profile and origin. Use export and import when switching between the Mac app and a browser. Starting a new expedition retains the preceding save. No account or network connection is needed to play.
+Progress saves locally during play and on pause. **Settings → Export save** creates a portable JSON file. Use **Import save** on a different browser, origin or computer. The Mac app uses `~/Library/Application Support/AAYUX/Fallen Orbit/`. Browser saves stay with the browser profile and origin. The Windows app stores progress in its local user profile even when launched from the portable ZIP. Use export and import when switching platforms or moving between an app and a browser. Starting a new expedition retains the preceding save. No account or network connection is needed to play.
 
 ## Develop
 
@@ -60,6 +61,14 @@ Open [the packaged game](http://127.0.0.1:38177/) or double-click `Play AAYUX.ht
 ### Package the Mac app
 
 On macOS with Xcode Command Line Tools and both Swift architecture targets installed, run `npm run release:mac`. This builds the game, compiles both Swift targets, signs the universal app locally, archives it, and tests a fresh extraction in a temporary save directory. The resulting app sits at the project root. The ZIP, standalone HTML and SHA-256 checksums are in `release/`. See [release verification](docs/verification.md).
+
+Run `npm run dmg` to package that same ZIP as a drag-to-install disk image. This uses `uvx` to run dmgbuild 2.0.0 or accepts a local executable path in `DMGBUILD`. It verifies the mounted app and updates the checksums.
+
+### Package for Windows x64
+
+After `npm ci` at the root, run `npm --prefix native/windows ci` and `npm run release:windows`. The Windows shell uses Electron and packages the standalone game locally. Electron Builder creates an NSIS installer and a ZIP in `release/`. Use `AAYUX.exe --smoke-test` in the extracted game folder for a headless gameplay check with a temporary save. Exit code 0 indicates success.
+
+Run `npm run checksums` to update the SHA-256 list after assembling the downloads. Package scripts also update it automatically.
 
 ### Verification
 

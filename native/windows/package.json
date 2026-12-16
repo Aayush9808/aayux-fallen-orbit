@@ -1,0 +1,12 @@
+{
+  "name":"aayux-fallen-orbit",
+  "productName":"AAYUX",
+  "description":"AAYUX: Fallen Orbit",
+  "version":"1.0.0",
+  "author":"Aayush Kumar Shrivastav",
+  "main":"main.cjs",
+  "private":true,
+  "license":"UNLICENSED",
+  "scripts":{"package":"node package.mjs"},
+  "devDependencies":{"electron":"45.7.0","electron-builder":"26.18.0"}
+}

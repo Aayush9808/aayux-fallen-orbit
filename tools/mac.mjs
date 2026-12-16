@@ -1,8 +1,8 @@
+import {checksums} from './checksums.mjs'
 import {execFileSync} from 'node:child_process'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {mkdtemp,mkdir,readFile,copyFile,cp,rm,writeFile,rename,stat} from 'node:fs/promises'
-import {createHash} from 'node:crypto'
 import sharp from 'sharp'
 import assert from 'node:assert/strict'
 
@@ -66,10 +66,4 @@ if(await stat(bundle).catch(()=>false)){
 }
 await rename(test+'/'+bundle,bundle)
 await rm(root,{recursive:true,force:true})
-const sums=[]
-for(const path of [archive,web]){
-  const hash=createHash('sha256').update(await readFile(path)).digest('hex')
-  sums.push(hash+'  '+path.split('/').pop())
-}
-await writeFile('release/SHA256SUMS.txt',sums.join('\n')+'\n')
-console.log(sums.join('\n'))
+await checksums()
