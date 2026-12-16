@@ -15,3 +15,5 @@ AAYUX.app/
 *.mobileprovision
 *.dmg
 *.dSYM/
+
+/media/
