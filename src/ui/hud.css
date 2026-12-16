@@ -1,0 +1,89 @@
+#hud{isolation:isolate;--hud-shadow:0 1px 4px #000,0 0 12px #00121890;font-size:1rem;line-height:1.25;text-shadow:var(--hud-shadow);font-weight:600;color:#f7faf9}
+#hud kbd{border-color:#eaffffc0;background:#07161ab0}
+#hud .glyph{filter:drop-shadow(0 1px 3px #09202678)}
+.hud-edge{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,12,18,.36),transparent 12%,transparent 77%,rgba(0,10,16,.43));z-index:-1}
+.quest,.life,#tool,.top-label,#prompt,#boost,#hint,#subtitle,#news,#loot,#saved,#perf,#bossbar{position:absolute}
+.quest,.top-label{top:4.73%}
+.quest{left:var(--safe);max-width:31%;animation:enterL .55s}
+.q-head{display:flex;align-items:center;gap:.555rem;font-size:1.03rem;text-transform:uppercase;font-weight:700;letter-spacing:.126em;color:#ffbf83}
+.q-head .glyph{width:1.36rem;height:1.36rem;stroke-width:2.02}
+.q-info{display:flex;gap:.94rem;align-items:center;font-size:1rem;font-weight:500;margin:.38rem 0 0 1.91rem}
+#q-count{color:#ffd1a8;font:500 .942rem var(--mono)}
+.top-label{right:var(--safe);text-align:right}
+#where{text-transform:uppercase;font-size:1.02rem;font-weight:700;letter-spacing:.123em}
+.region-meta{display:flex;align-items:center;justify-content:end;gap:.56rem;color:#e4f2f4;font-size:.86rem;margin-top:.34rem}
+.region-meta b{width:3px;height:3px;background:currentColor;opacity:.8}
+#clock{font-family:var(--mono);font-weight:500}
+.life{left:var(--safe);bottom:5.68%;width:18.36rem}
+.life-main,.vitals,.abilities,.vitals span,.ability{display:flex;align-items:center}
+.life-main{gap:.926rem;align-items:flex-end}
+.pilot-symbol{width:3.71rem;height:3.45rem;display:grid;place-items:center;filter:drop-shadow(0 1px 4px #0418228f);background:#0a191f92;clip-path:polygon(50% 0%,100% 24%,100% 76%,50% 100%,0% 76%,0% 24%)}
+.pilot-symbol .mark{width:2.26rem}
+.life-lines{flex:1 1 auto;padding-bottom:.244rem}
+.vitals{justify-content:space-between;margin-bottom:.421rem}
+.vitals span{gap:.306rem;font-family:var(--mono);font-size:1rem;font-weight:500}
+.vitals span:first-child{color:var(--ice)}
+.vitals .glyph{height:1.126rem;width:1.126rem;stroke-width:2}
+.v-track,.tool-rule{width:100%;height:.422rem;background:#121f27c4;box-shadow:0 1px 5px #081821b0}
+.v-track span,.tool-rule i{display:block;transform-origin:left center;transition:transform .149s;height:100%}
+.v-track.shield{margin-bottom:.24rem;mask-image:repeating-linear-gradient(90deg,black 0,black calc(20% - 2px),transparent calc(20% - 2px),transparent 20%)}
+.v-track.shield span{background:var(--ice)}
+.v-track.hp span{background:#f0fbf9}
+.abilities{padding-left:4.64rem;margin-top:.636rem;gap:1.34rem}
+.ability{gap:.37rem;font-size:.884rem;position:relative}
+.ability .glyph{width:1.409rem;height:1.409rem;stroke-width:2}
+.ability b,.ability strong{font-family:var(--mono);font-weight:500}
+.ability.cooldown{color:#abc1c6}
+#tool{right:var(--safe);bottom:5.68%;width:16.75rem}
+.tool-value,.tool-meta{display:flex;align-items:center;justify-content:end;gap:.61rem}
+.tool-value{height:3.18rem}
+.tool-value>.glyph{width:2.323rem;height:2.323rem;margin-right:.17rem;stroke-width:1.4}
+.tool-name{text-align:right;letter-spacing:.081em;text-transform:uppercase;line-height:1.12em;margin-right:.211rem;font-size:1.106rem}
+.tool-name i{display:block;font:500 .707rem var(--mono);margin-top:.147rem;letter-spacing:.05em;color:#d2e0e3}
+.tool-value strong{font:600 3.212rem/.92 var(--display);font-variant-numeric:tabular-nums}
+.tool-value em{font:500 1.03rem var(--mono);color:#d5e3e6;align-self:end;padding-bottom:.32rem}
+.tool-rule{margin-top:.467rem;height:.284rem;mask-image:repeating-linear-gradient(90deg,#000 0,#000 calc(10% - 2px),transparent calc(10% - 2px),transparent 10%)}
+.tool-rule i{background:#fff;transition:width .085s}
+.tool-meta{justify-content:space-between;margin-top:.844rem;font-size:.869rem}
+.tool-meta .weapon-slots{display:flex;align-items:center;gap:.5rem}
+.weapon-slots b{font:500 .8rem var(--mono);color:#d5e6e9}
+.weapon-slots b.hot{padding:.054rem .4rem;background:#ecf5ef;color:#0b1820;text-shadow:none}
+#boost{left:calc(50% + 5rem);top:47%;opacity:0;transition:opacity .24s;display:flex;gap:.61rem;align-items:center}
+.boost-inner{height:4.114rem;width:.295rem;background:#10263196;transform:skew(-6deg);box-shadow:0 1px 6px #05171e8f}
+#boost-level{height:100%;background:var(--ice);transform-origin:bottom center}
+#boost-key{font:500 .68rem var(--mono);letter-spacing:.086em;text-transform:uppercase}
+#prompt,#hint,#subtitle,#news,#bossbar{left:50%;transform:translateX(-50%);text-align:center}
+#prompt{bottom:25.8%}
+.interaction{display:flex;gap:.877rem;align-items:center;color:#f8fbf9;background:linear-gradient(90deg,#06171bad,#06171bea 30%,#06171bea 70%,#07171a9c);border-left:2px solid var(--a);padding:.714rem 1.433rem .714rem .875rem;animation:enter .228s;white-space:nowrap;font-size:1.07rem}
+#hud .interaction kbd{font-weight:600;color:#0f2328;background:#f1f5f2;border-color:#f1f5f2;font-size:.94rem}
+#hint{bottom:4.1%;display:flex;align-items:center;justify-content:center;gap:1.671rem;width:58vw;color:#eef5f6;font-size:.897rem}
+#subtitle{bottom:12.344%;width:min(52%,36rem);transition:opacity .12s}
+.transcript{padding:.56rem 1.21rem;display:inline;background:rgba(3,13,17,.81);box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.96em;font-size:1.058rem;font-weight:500}
+.transcript strong{color:var(--a);margin-right:.712rem}
+#news{top:13.28%;width:max-content;max-width:55%;transition:opacity .13s}
+.notice{display:flex;align-items:center;justify-content:center;gap:.904rem;animation:enter .294s;color:#f6fbfa;background:linear-gradient(90deg,transparent,#08171e96 16%,#08171ea1 84%,transparent);font:600 1.2rem Space;padding:.562rem 3rem}
+.notice .glyph{color:var(--a);width:1.62rem;height:1.62rem}
+.notice span{display:block;margin-top:.18rem;color:#dfebea;font:500 .93rem/1.36 Space;letter-spacing:.015em;text-transform:none}
+.notice.alert{color:#ffd491}
+.notice.alert .glyph{color:var(--red)}
+.notice.location{font:600 2.74rem/1 var(--display);letter-spacing:.055em;text-transform:uppercase;background:none}
+.notice.location span{color:var(--a);text-transform:uppercase;font:500 .739rem var(--mono);letter-spacing:.175em;margin-top:.521rem}
+.notice.story{font:600 1.92rem/1.19 var(--display);text-transform:uppercase;letter-spacing:.041em}
+#loot{right:var(--safe);bottom:26%;display:grid;justify-items:end;gap:.638rem}
+.take{display:flex;align-items:center;gap:.561rem;padding:.452rem .73rem .452rem 1.63rem;background:linear-gradient(90deg,transparent,#001216b0);animation:enter .27s}
+.take b{color:var(--a);font-size:1rem}.take .glyph{color:var(--a)}.take span{font-weight:500;font-size:.85rem;opacity:.94}
+#saved{left:var(--safe);bottom:1.68%;font:500 .72rem var(--mono);opacity:.84;letter-spacing:.079em;text-transform:uppercase}
+#saved svg{margin-right:.3rem}
+#perf{right:1.04%;top:1%;font:500 .79rem var(--mono);color:var(--ice)}
+#bossbar{top:8.6%}
+.boss{font:600 1.22rem var(--display);letter-spacing:.182em;text-transform:uppercase}
+.boss div{width:32vw;background:#140605bc;height:5px;margin-top:.31rem;box-shadow:0 1px 4px #0008}
+.boss i{display:block;background:var(--red);height:100%;transition:width .11s}
+.boss div{position:relative}
+.boss div:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to right,#17081bae 0px,#17081bae 3px,transparent 3px,transparent 33.33%)}
+.boss small{font:500 .72rem var(--mono);letter-spacing:.14em;color:var(--ink);display:block;margin-top:.39rem}
+.guarded small{color:#efceff}
+.guarded i{background:#b688ff;box-shadow:0 0 8px #ae7bffaa}
+.race-time{font:500 1.29rem var(--mono)}
+@media(max-width:930px){#hint{bottom:1%;gap:.96rem}#subtitle{bottom:15%}.life{width:16rem}#tool{width:14.46rem}.quest{max-width:32%}.top-label{max-width:26%}}
+@media(max-width:670px){.top-label{display:none}.life{width:13.8rem}.pilot-symbol{display:none}.abilities{padding-left:0}.quest{top:9%;max-width:64%}#tool{width:13.11rem}.tool-name{display:none}#subtitle{bottom:21%;width:74%}#prompt{bottom:34%}#hint{bottom:2%;font-size:.73rem;width:95%}.life,#tool{bottom:7%}}

@@ -1,0 +1,40 @@
+{
+  "name": "aayux-fallen-orbit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build && node tools/package.mjs",
+    "test": "node --import tsx --test test/*.test.ts",
+    "playtest": "node tools/playtest.mjs",
+    "start": "node tools/serve.mjs",
+    "expedition": "node --import tsx tools/expedition.ts",
+    "portable": "node tools/portable.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "simplex-noise": "^4.0.3",
+    "three": "^0.182.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/three": "^0.182.0",
+    "playwright": "^1.55.0",
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.16",
+    "typescript": "5.9",
+    "vite": "^7.3.8"
+  },
+  "author": "Aayush Kumar Shrivastav",
+  "description": "AAYUX: Fallen Orbit • A single-player science fiction adventure across a broken archipelago.",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aayush9808/aayux-fallen-orbit.git"
+  },
+  "homepage": "https://github.com/Aayush9808/aayux-fallen-orbit"
+}

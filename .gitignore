@@ -1,0 +1,17 @@
+node_modules/
+.DS_Store
+.work/
+dist/
+build/
+release/
+*.log
+*.partial
+.aayux-stage.html
+Play AAYUX.html
+AAYUX.app/
+.env
+.env.*
+*.p12
+*.mobileprovision
+*.dmg
+*.dSYM/
